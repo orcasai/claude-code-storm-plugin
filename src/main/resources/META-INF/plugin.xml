@@ -1,0 +1,47 @@
+<idea-plugin>
+    <id>com.robin.claudefixed</id>
+    <name>Claude Fixed</name>
+    <vendor email="robin@example.com" url="https://github.com/robin">Robin</vendor>
+
+    <description><![CDATA[
+    Claude Code Wrapper Plugin - Fixes the "Use Option as Meta key" terminal issue.
+    
+    Features:
+    - Direct Claude communication without terminal interference
+    - German keyboard support (@ symbol works!)
+    - Custom Ctrl+Q shortcut for sending messages
+    - Clean chat interface
+    - No more Meta key problems!
+    ]]></description>
+
+    <!-- Plugin dependencies -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.anthropic.code.plugin</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool Window for Chat Interface -->
+        <toolWindow factoryClass="com.robin.claudefixed.ClaudeFixedToolWindowFactory"
+                    id="Claude Fixed"
+                    anchor="right"
+                    icon="/icons/claude-fixed.svg"/>
+    </extensions>
+
+    <actions>
+        <!-- Main Action: Ctrl+Q to send to Claude -->
+        <action id="com.robin.claudefixed.SendToClaudeFixedAction"
+                class="com.robin.claudefixed.actions.SendToClaudeFixedAction"
+                text="Send to Claude Fixed"
+                description="Send selected text or open chat dialog to Claude without terminal issues">
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl Q"/>
+        </action>
+        
+        <!-- Additional Action: Open Chat Window -->
+        <action id="com.robin.claudefixed.OpenChatAction"
+                class="com.robin.claudefixed.actions.OpenChatAction"
+                text="Open Claude Fixed Chat"
+                description="Open Claude chat interface">
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl shift Q"/>
+        </action>
+    </actions>
+
+</idea-plugin>
